@@ -76,7 +76,9 @@ def scan_hosts(hosts):
     with tempfile.NamedTemporaryFile() as tmpf:
         tmpf.file.write(b"\n".join((h.encode() for h in hosts)))
         tmpf.file.flush()
-        call = ['ssh-keyscan', '-T', '1', '-t', 'ed25519', '-f', tmpf.name]
+        call = [
+            'ssh-keyscan', "-4", '-T', '1', '-t', 'ed25519', '-f', tmpf.name
+        ]
         proc = subprocess.Popen(call,
                                 stderr=subprocess.DEVNULL,
                                 stdout=subprocess.PIPE,
